@@ -7,16 +7,19 @@
 #hero .hero__word, #hero .hero__mask, #hero .hero__glyphs { display: inline-block; }
 #hero .hero__period { position: static; display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.035em; border-radius: var(--radius-2); background: var(--color-3); vertical-align: baseline; }
 #hero .hero__stage { position: absolute; left: calc(50% - var(--ap) / 2); top: calc(57% - var(--ap) / 2); width: var(--ap); height: var(--ap); font-size: 16px; line-height: 0; }
-#hero .hero__aperture { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--radius-2); background: var(--color-3); }
+#hero .hero__aperture { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--radius-2); background: var(--color-3); pointer-events: auto; }
 #hero .hero__img { width: 100%; height: 100%; object-fit: cover; }
 #hero .hero__tint { position: absolute; inset: 0; background: var(--color-3); opacity: 0; }
 #hero .hero__orbit { position: absolute; inset: -9%; display: block; border-radius: var(--radius-2); border: 1px solid color-mix(in srgb, var(--color-2) 16%, transparent); }
-#hero .hero__moon { position: absolute; left: 50%; top: 0; width: 9%; height: 9%; margin: -4.5% 0 0 -4.5%; border-radius: var(--radius-2); background: var(--color-3); }
+#hero .hero__moon { position: absolute; left: 50%; top: 0; width: 9%; height: 9%; margin: -4.5% 0 0 -4.5%; border-radius: var(--radius-2); background: var(--color-3); pointer-events: auto; transition: transform .35s cubic-bezier(.16, .84, .24, 1), filter .28s ease; }
+@media (hover: hover) {
+  #hero .hero__moon:hover { transform: scale(1.18); filter: drop-shadow(0 0 12px rgba(197, 14, 13, 0.6)); }
+}
 @media (min-width: 900px) and (orientation: landscape) {
-  #hero { --ap: min(36vw, 60svh); }
+  #hero { --ap: min(34vw, 55svh); }
   #hero .hero__title { font-size: min(29vw, 45svh); }
   #hero .hero__period { position: relative; background: transparent; }
-  #hero .hero__stage { left: 0; top: auto; bottom: 0; }
+  #hero .hero__stage { left: 0; top: auto; bottom: clamp(24px, 4svh, 40px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #hero .hero__mask { animation: hero-mask .95s linear backwards; }
