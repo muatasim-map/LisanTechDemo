@@ -95,7 +95,7 @@ export default function Intro() {
       html.setAttribute('data-intro', 'done');
     };
 
-    const failSafe = window.setTimeout(finishIntro, 6200);
+    const failSafe = window.setTimeout(finishIntro, 8500);
 
     // Prepare hero elements immediately before fonts resolve
     if (heroStage) gsap.set(heroStage, { opacity: 0 });
@@ -163,34 +163,35 @@ export default function Intro() {
       masterTl = tl;
 
       // === SCENE 01 — THE SPARK (0.00 -> 0.28s) ===
-      tl.to(dot, { scale: 1, opacity: 1, duration: 0.14, ease: 'back.out(2.2)' }, 0)
+      tl.to(dot, { scale: 1, opacity: 1, duration: 0.16, ease: 'back.out(3.0)' }, 0)
         .fromTo(
           pulse,
-          { scale: 0.35, opacity: 0.75 },
-          { scale: 2.1, opacity: 0, duration: 0.26, ease: 'power2.out' },
-          0.06
+          { scale: 0.3, opacity: 0.85 },
+          { scale: 2.35, opacity: 0, duration: 0.3, ease: 'power2.out' },
+          0.05
         )
-        .to(dot, { scaleX: 1.38, scaleY: 0.68, duration: 0.06, ease: 'power2.in' }, 0.14)
-        .to(dot, { scaleX: 1, scaleY: 1, duration: 0.06, ease: 'power2.out' }, 0.2);
+        .to(dot, { scaleX: 1.48, scaleY: 0.62, duration: 0.07, ease: 'power2.in' }, 0.13)
+        .to(dot, { scaleX: 0.86, scaleY: 1.18, duration: 0.06, ease: 'power2.out' }, 0.2)
+        .to(dot, { scaleX: 1, scaleY: 1, duration: 0.08, ease: 'back.out(2.0)' }, 0.25);
 
-      // === SCENE 02 — BE DISCOVERED (0.28 -> 0.92s) ===
+      // === SCENE 02 — BE DISCOVERED (0.28 -> 0.94s) ===
       // Dot rockets left->right across baseline with ink velocity stretch, slicing open "discovered"
       tl.to(be, { opacity: 1, duration: 0.18, ease: 'power2.out' }, 0.26)
-        .to(dot, { left: rDisc.left - 8, top: rDisc.bottom - 12, duration: 0.08, ease: 'power2.in' }, 0.24)
+        .to(dot, { left: rDisc.left - 8, top: rDisc.bottom - 12, duration: 0.09, ease: 'power2.in' }, 0.24)
         .to(
           dot,
           {
             left: rDisc.right + 16,
             top: rDisc.bottom - 12,
-            scaleX: 2.8,
-            scaleY: 0.56,
+            scaleX: 3.1,
+            scaleY: 0.52,
             duration: 0.44,
             ease: 'power3.inOut',
           },
           0.32
         )
-        .to(dot, { scaleX: 0.82, scaleY: 1.18, duration: 0.08, ease: 'power2.out' }, 0.74)
-        .to(dot, { scaleX: 1, scaleY: 1, duration: 0.08, ease: 'power2.out' }, 0.82)
+        .to(dot, { scaleX: 0.72, scaleY: 1.28, duration: 0.09, ease: 'power2.out' }, 0.74)
+        .to(dot, { scaleX: 1, scaleY: 1, duration: 0.12, ease: 'back.out(2.2)' }, 0.82)
         .to(
           discWrap,
           { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.42, ease: 'power3.inOut' },
@@ -202,40 +203,40 @@ export default function Intro() {
             scaleX: 1,
             y: 0,
             opacity: 1,
-            stagger: 0.024,
-            duration: 0.3,
-            ease: 'power3.out',
+            stagger: 0.025,
+            duration: 0.34,
+            ease: 'back.out(1.9)',
           },
           0.32
         );
 
-      // === SCENE 03 — BE DESIRED (0.92 -> 1.58s) ===
-      // Discovered letters peel toward orb; orb swells and curves italic serif "desired" via magnetic gravity
+      // === SCENE 03 — BE DESIRED (0.94 -> 1.60s) ===
+      // Discovered letters peel toward orb; orb swells with playful bounce & pulls "desired" via gravity
       tl.to(
         discChars,
         {
-          scaleX: 0.7,
-          y: -14,
-          x: 18,
+          scaleX: 0.68,
+          y: -16,
+          x: 20,
           opacity: 0,
           stagger: 0.012,
           duration: 0.2,
           ease: 'power2.in',
         },
-        0.9
+        0.92
       )
-        .to(be, { x: rBe2.left, y: rBe2.top, duration: 0.36, ease: 'power3.inOut' }, 0.94)
+        .to(be, { x: rBe2.left, y: rBe2.top, duration: 0.38, ease: 'back.out(1.5)' }, 0.96)
         .to(
           dot,
           {
             left: rDes.right + 20,
             top: rDes.top + rDes.height * 0.44,
-            width: 24,
-            height: 24,
-            duration: 0.38,
-            ease: 'power3.inOut',
+            width: 26,
+            height: 26,
+            duration: 0.4,
+            ease: 'back.out(1.9)',
           },
-          0.92
+          0.94
         )
         .to(
           desChars,
@@ -245,48 +246,48 @@ export default function Intro() {
             x: (i: number) => 2 + i * 1.4,
             skewX: -6,
             stagger: 0.022,
-            duration: 0.32,
-            ease: 'back.out(1.4)',
+            duration: 0.36,
+            ease: 'back.out(2.1)',
           },
-          1.0
+          1.02
         )
         .to(
           desChars,
           {
             x: 0,
             skewX: 0,
-            duration: 0.24,
-            ease: 'power2.out',
+            duration: 0.26,
+            ease: 'power3.out',
           },
-          1.3
+          1.34
         );
 
-      // === SCENE 04 — BE CHOSEN (1.58 -> 2.22s) ===
-      // Desired drops seamlessly; bold letters converge inward tightly; orb snaps cleanly onto period anchor
+      // === SCENE 04 — BE CHOSEN (1.60 -> 2.26s) ===
+      // Desired drops seamlessly; bold letters converge tightly with crisp bounce; orb snaps onto period
       tl.to(
         desChars,
         {
           opacity: 0,
-          y: -12,
+          y: -14,
           skewX: 4,
           stagger: 0.01,
           duration: 0.16,
           ease: 'power2.in',
         },
-        1.54
+        1.56
       )
-        .to(be, { x: rBe3.left, y: rBe3.top, duration: 0.3, ease: 'power3.out' }, 1.56)
+        .to(be, { x: rBe3.left, y: rBe3.top, duration: 0.32, ease: 'back.out(1.6)' }, 1.58)
         .to(
           chosChars,
           {
             opacity: 1,
             x: 0,
             scale: 1,
-            stagger: { amount: 0.14, from: 'edges' },
-            duration: 0.34,
-            ease: 'power3.out',
+            stagger: { amount: 0.15, from: 'edges' },
+            duration: 0.36,
+            ease: 'back.out(1.7)',
           },
-          1.62
+          1.64
         )
         .to(
           dot,
@@ -295,18 +296,18 @@ export default function Intro() {
             top: punctY,
             width: punctSize,
             height: punctSize,
-            duration: 0.34,
-            ease: 'back.out(1.4)',
+            duration: 0.36,
+            ease: 'back.out(2.2)',
           },
-          1.64
+          1.66
         )
-        .to(be, { x: rBe3.left - 3, duration: 0.06, ease: 'power2.out' }, 1.94)
-        .to(be, { x: rBe3.left, duration: 0.14, ease: 'power2.out' }, 2.0);
+        .to(be, { x: rBe3.left - 5, duration: 0.06, ease: 'power2.out' }, 1.98)
+        .to(be, { x: rBe3.left, duration: 0.18, ease: 'back.out(2.0)' }, 2.04);
 
-      // === SCENE 05 — WITH CLIQOVER (2.22 -> 2.82s) ===
+      // === SCENE 05 — WITH LISAN TECH (2.22 -> 2.86s) ===
       // Crimson punctuation swells radially FROM exact period anchor to swallow the viewport
-      tl.set(portal, { left: punctX, top: punctY, width: punctSize, height: punctSize, opacity: 1 }, 2.2)
-        .set(dot, { opacity: 0 }, 2.21)
+      tl.set(portal, { left: punctX, top: punctY, width: punctSize, height: punctSize, opacity: 1 }, 2.22)
+        .set(dot, { opacity: 0 }, 2.23)
         .to(
           portal,
           {
@@ -314,83 +315,81 @@ export default function Intro() {
             top: cy,
             width: fullDiag,
             height: fullDiag,
-            duration: 0.42,
+            duration: 0.44,
             ease: 'power3.inOut',
           },
-          2.2
+          2.22
         )
         .to([be, chosWrap], { opacity: 0, duration: 0.16, ease: 'power2.in' }, 2.22)
         .fromTo(
           brand,
           { opacity: 0 },
           { opacity: 1, duration: 0.24, ease: 'power2.out' },
-          2.36
+          2.38
         )
-        .fromTo(withEl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: 'power2.out' }, 2.36)
-        .fromTo(wm, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out' }, 2.4)
+        .fromTo(withEl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: 'back.out(1.6)' }, 2.38)
+        .fromTo(wm, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(1.6)' }, 2.42)
         .fromTo(
           ptr,
           { x: -16, y: 12, rotation: -14, opacity: 0 },
-          { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.28, ease: 'back.out(1.6)' },
-          2.44
+          { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.3, ease: 'back.out(1.8)' },
+          2.46
         );
 
-      // === SCENE 06 — SEAMLESS HERO TRANSFORMATION (2.82 -> 3.55s) ===
-      // Expose real #hero behind the full-screen crimson portal, cross-fade liquid sphere texture inside portal,
-      // then arc along a curved trajectory directly into #hero .hero__stage pixel-for-pixel.
-      tl.set(root, { backgroundColor: 'transparent' }, 2.82)
-        .to(brand, { opacity: 0, scale: 0.94, duration: 0.18, ease: 'power2.in' }, 2.8)
-        .to(portalImg, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 2.82)
+      // === SCENE 06 — SEAMLESS HERO TRANSFORMATION (2.86 -> 3.63s) ===
+      tl.set(root, { backgroundColor: 'transparent' }, 2.86)
+        .to(brand, { opacity: 0, scale: 0.94, duration: 0.2, ease: 'power2.in' }, 2.84)
+        .to(portalImg, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 2.86)
         .to(
           portal,
           {
             keyframes: [
               {
-                left: cx + (targetCx - cx) * 0.42 - vw * 0.04,
-                top: cy + (targetCy - cy) * 0.35 - vh * 0.06,
+                left: cx + (targetCx - cx) * 0.44 - vw * 0.04,
+                top: cy + (targetCy - cy) * 0.35 - vh * 0.055,
                 width: targetDiam * 1.48,
                 height: targetDiam * 1.48,
-                duration: 0.34,
-                ease: 'power2.in',
+                duration: 0.36,
+                ease: 'power2.inOut',
               },
               {
                 left: targetCx,
                 top: targetCy,
                 width: targetDiam,
                 height: targetDiam,
-                duration: 0.34,
-                ease: 'power3.out',
+                duration: 0.38,
+                ease: 'back.out(1.45)',
               },
             ],
           },
-          2.84
+          2.88
         );
 
       // Simultaneous hero emergence around the travelling orb
       if (heroGlyphs) {
-        tl.to(heroGlyphs, { yPercent: 0, opacity: 1, duration: 0.56, ease: 'power3.out' }, 2.94);
+        tl.to(heroGlyphs, { yPercent: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 2.98);
       }
       if (heroLead) {
-        tl.to(heroLead, { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }, 3.0);
+        tl.to(heroLead, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 3.04);
       }
       if (heroLink) {
-        tl.to(heroLink, { y: 0, opacity: 1, duration: 0.44, ease: 'power3.out' }, 3.09);
+        tl.to(heroLink, { y: 0, opacity: 1, duration: 0.46, ease: 'power3.out' }, 3.12);
       }
       if (navEl) {
-        tl.to(navEl, { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }, 3.02);
+        tl.to(navEl, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 3.06);
       }
       if (heroOrbit) {
-        tl.to(heroOrbit, { scale: 1, opacity: 1, duration: 0.45, ease: 'power2.out' }, 3.08);
+        tl.to(heroOrbit, { scale: 1, opacity: 1, duration: 0.46, ease: 'back.out(1.3)' }, 3.12);
       }
       if (heroMoon) {
-        tl.to(heroMoon, { scale: 1, opacity: 1, duration: 0.36, ease: 'back.out(1.8)' }, 3.16);
+        tl.to(heroMoon, { scale: 1, opacity: 1, duration: 0.38, ease: 'back.out(2.0)' }, 3.2);
       }
       // Exact pixel lock handoff: zero cut, zero texture reset
       if (heroStage) {
-        tl.set(heroStage, { opacity: 1 }, 3.5);
+        tl.set(heroStage, { opacity: 1 }, 3.6);
       }
-      tl.to(portal, { opacity: 0, duration: 0.08, ease: 'none' }, 3.52);
-      tl.timeScale(0.75);
+      tl.to(portal, { opacity: 0, duration: 0.08, ease: 'none' }, 3.62);
+      tl.timeScale(0.6);
     };
 
     const fontsTimeout = window.setTimeout(runTimeline, 280);
